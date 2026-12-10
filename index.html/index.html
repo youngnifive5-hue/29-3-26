@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ko Nay & Ingyin</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#061b49,#123e82,#07152e);
+ color:white;text-align:center;min-height:100vh;
+}
+.page{padding:20px;max-width:500px;margin:auto}
+.cover{
+ width:100%;border-radius:22px;
+ box-shadow:0 0 25px #45baff;
+ margin-top:20px;
+}
+h1{color:#ffe28a;font-size:35px;text-shadow:0 0 12px #ffb52e}
+button{
+ border:0;border-radius:30px;padding:15px 28px;
+ background:linear-gradient(90deg,#25a9ff,#755bff);
+ color:white;font-size:18px;font-weight:bold;
+ margin:12px;cursor:pointer;
+}
+input{
+ padding:13px;border-radius:12px;border:0;
+ width:90%;margin:8px;font-size:16px;text-align:center;
+}
+.hidden{display:none}
+.players{display:flex;justify-content:space-around;gap:10px}
+.player{background:#ffffff18;padding:15px;border-radius:18px;flex:1}
+.symbol{font-size:35px;color:#8cddff}
+.board{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:9px;margin:25px auto;max-width:330px;
+}
+.cell{
+ aspect-ratio:1;background:#ffffff18;
+ border:2px solid #64caff;border-radius:17px;
+ display:flex;align-items:center;justify-content:center;
+ font-size:55px;font-weight:bold;color:#ffe28a;
+}
+#message{font-size:22px;color:#ffe28a;min-height:35px}
+</style>
+</head>
+<body>
+<div class="page">
+
+<section id="home">
+<img class="cover"
+src="a_romantic_glossy_ui_style_game_splash_screen_in.png">
+<h1>Ko Nay & Ingyin</h1>
+<p>💕 Our Special Little World 💕</p>
+<button onclick="start()">START GAME ❤️</button>
+</section>
+
+<section id="game" class="hidden">
+<h1>💕 Couple XO 💕</h1>
+<div class="players">
+<div class="player">
+<h3>Ko Nay</h3><div class="symbol">X</div>
+</div>
+<div class="player">
+<h3>Ingyin</h3><div class="symbol">O</div>
+</div>
+</div>
+<div id="message">Ko Nay ရဲ့အလှည့်ပါ ❤️</div>
+<div class="board" id="board"></div>
+<button onclick="reset()">PLAY AGAIN 🔄</button>
+<button onclick="home()">HOME 🏠</button>
+</section>
+
+</div>
+<script>
+let cells=Array(9).fill("");
+let turn="X",finished=false;
+function start(){
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");
+ reset();
+}
+function draw(){
+ let b=document.getElementById("board");
+ b.innerHTML="";
+ cells.forEach((v,i)=>{
+ let c=document.createElement("div");
+ c.className="cell";
+ c.textContent=v;
+ c.onclick=()=>move(i);
+ b.appendChild(c);
+ });
+}
+function move(i){
+ if(cells[i]||finished)return;
+ cells[i]=turn;
+ draw();
+ let wins=[[0,1,2],[3,4,5],[6,7,8],
+ [0,3,6],[1,4,7],[2,5,8],
+ [0,4,8],[2,4,6]];
+ if(wins.some(w=>w.every(n=>cells[n]===turn))){
+ document.getElementById("message").textContent=
+ (turn==="X"?"Ko Nay":"Ingyin")+" အနိုင်ရပြီ! ❤️";
+ finished=true;return;
+ }
+ if(cells.every(v=>v)){
+ document.getElementById("message").textContent="သရေကျသွားပြီ 💕";
+ finished=true;return;
+ }
+ turn=turn==="X"?"O":"X";
+ document.getElementById("message").textContent=
+ turn==="X"?"Ko Nay ရဲ့အလှည့်ပါ ❤️":"Ingyin ရဲ့အလှည့်ပါ 💕";
+}
+function reset(){
+ cells=Array(9).fill("");
+ turn="X";finished=false;
+ document.getElementById("message").textContent="Ko Nay ရဲ့အလှည့်ပါ ❤️";
+ draw();
+}
+function home(){
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById("home").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
